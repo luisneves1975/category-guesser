@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set up Category Guesser</title>
+<style>body{font:16px/1.5 "Segoe UI",system-ui,sans-serif;max-width:640px;margin:40px auto;padding:0 16px;color:#1f2933}button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:4px;background:#0f548c;color:#fff;cursor:pointer}</style></head>
+<body><h1>Set up Category Guesser</h1>
+<ol><li><button id="get">Download manifest.xml</button> <span id="msg" role="status"></span></li>
+<li>Open <a href="https://aka.ms/olksideload">Outlook's add-ins window</a> and choose <b>My add-ins</b>.</li>
+<li>Under <b>Custom add-ins</b>, choose <b>Add a custom add-in</b>, then <b>Add from File</b>, and pick the downloaded file.</li>
+<li>Select an email and open <b>Category Guesser</b> from the Apps button. Pin the pane so that it stays open.</li></ol>
+<script>
+document.getElementById("get").onclick = async function () {
+  var msg = document.getElementById("msg");
+  try {
+    if (location.protocol !== "https:") throw new Error("Open this page from an https address first.");
+    var r = await fetch("manifest.xml"); if (!r.ok) throw new Error("manifest.xml was not found beside this page.");
+    var base = new URL(".", location.href).href.replace(/\/$/, "");
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([(await r.text()).replaceAll("https://localhost:3000", base)], { type: "application/xml" }));
+    a.download = "manifest.xml"; a.click(); msg.textContent = "Downloaded.";
+  } catch (e) { msg.textContent = e.message; }
+};
+</script></body></html>

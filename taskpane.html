@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Category Guesser</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+:root{--ink:#1f2933;--mute:#5a6672;--line:#d5dae0;--accent:#0f548c;--soft:#eef4fa}
+*{box-sizing:border-box}
+body{margin:0;padding:16px;font:14px/1.45 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:14px;margin:0 0 4px}
+p{margin:0 0 10px;color:var(--mute)}
+section{border-top:1px solid var(--line);padding:14px 0}
+button{font:inherit;font-weight:600;padding:7px 12px;border:1px solid var(--accent);border-radius:4px;background:#fff;color:var(--accent);cursor:pointer}
+button.main{background:var(--accent);color:#fff}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+#status{min-height:20px;margin:10px 0;font-weight:600}
+#status.bad{color:#a4262c}
+ul{list-style:none;margin:8px 0;padding:0}
+.mail{border:1px solid var(--line);border-radius:4px;padding:9px;margin-bottom:8px}
+.subj{font-weight:600;overflow-wrap:anywhere}
+.why{color:var(--mute);font-size:12px;overflow-wrap:anywhere}
+label{display:block;padding:4px 0}
+.counts li{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+input[type=text]{font:inherit;width:100%;padding:6px;border:1px solid #7a8691;border-radius:4px;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<h1>Category Guesser</h1>
+<p>Learns from emails you have already categorised. Everything it learns stays in this browser.</p>
+<div id="status" role="status" aria-live="polite">Loading...</div>
+<button id="stop" hidden>Stop</button>
+<section>
+<h2>1. Learn</h2>
+<p>Open your Archive folder, select up to 100 categorised emails, then press Learn. Repeat with more batches.</p>
+<button id="learn" disabled>Learn from selected</button>
+<ul id="counts" class="counts"></ul>
+<p id="accuracy"></p>
+</section>
+<section>
+<h2>2. Guess</h2>
+<p>Select one or more emails in any folder. Nothing changes until you press Apply.</p>
+<button id="guess" class="main" disabled>Guess categories</button>
+<ul id="results"></ul>
+<button id="apply" class="main" hidden>Apply ticked categories</button>
+<div id="proposals"></div>
+</section>
+<section>
+<div class="row"><button id="check" disabled>Check accuracy</button><button id="reset" disabled>Forget everything</button></div>
+</section>
+<script src="engine.js"></script>
+<script src="taskpane.js"></script>
+</body>
+</html>
